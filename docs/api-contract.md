@@ -61,7 +61,7 @@ Recognizes 1–8 filament spool or box images.
   ```
 
 ### `POST /v1/revise` (alias `/revise`)
-Applies natural-language correction `note` to `previous` item and re-enriches from `filament_catalog.xml` and optional Spoolman `filaments` / `vendors`. Returns `{ "api_version": "1.1", "item": {...}, "items": [{...}], "reader": {...}, "usage": {...} }`.
+Applies natural-language correction `note` to `previous` item and updates fields using `filament_catalog.xml` and optional Spoolman `filaments` / `vendors`. Returns `{ "api_version": "1.1", "item": {...}, "items": [{...}], "reader": {...}, "usage": {...} }`.
 
 ### `GET /v1/feedback` (alias `/feedback`)
 Returns `{ "api_version": "1.1", "opt_in": bool, "endpoint_configured": bool, "count": int, "bundle_mb": float, "entries": [...] }`.
