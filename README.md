@@ -1,6 +1,6 @@
 # Spoolwarden Vision Server (`v0.3.1`)
 
-Standalone, cross-platform 3D printer filament spool recognition server for **Windows** and **Linux**, with a built-in dark-mode Web UI, dual-tier **ONNX CPU + Qwen2.5-VL GPU** inference, catalog enrichment, opt-in training feedback collection, and an HTTP REST API (`v1`).
+Spoolwarden Vision Server recognizes 3D printer filament spools on Windows and Linux. It provides a web interface, ONNX CPU and Qwen2.5-VL GPU inference, catalog matching, optional training feedback, and a versioned HTTP REST API (`v1`).
 
 > [!TIP]
 > See the [installation and user guide](QUICKSTART.md) or download a [v0.3.1 release package](https://github.com/thompsonfabco/spoolwarden-vision-server/releases/tag/v0.3.1).
@@ -256,7 +256,7 @@ spoolwarden-vision-server sync-catalog [--library-root PATH]
 - **Nothing sent automatically:** Queued corrections wait locally in your state folder (`feedback_queue/`) until you press **Send** (or call `POST /v1/feedback/submit`).
 - **What a package holds:** Photos stripped of all EXIF/GPS metadata and resized to at most `1024 px`, the original reading, your correction, and an optional note.
 - **Where it goes:** Packages are uploaded to the project maintainer's write-only intake for review and future model training (`tools/google_apps_script_feedback.js` -> `spoolwarden-vision-server ingest-feedback`).
-- **Anonymous per-installation key:** On first opt-in, the service generates an anonymous Ed25519 key pair in its state folder (nothing else identifying is included) and signs each package's SHA-256 alongside a short proof-of-work nonce computed in the background at submit time.
+- **Per-installation signing key:** On first opt-in, the service generates an anonymous Ed25519 key pair in its state folder (review submitted images and notes for personal information) and signs each package's SHA-256 alongside a short proof-of-work nonce computed in the background at submit time.
 
 > **Note on `src/spoolwarden_vision_server/data_engine/`:** Contains offline dataset harvesting and auto-labeling tools used only for model training; it is not imported or used by the runtime service.
 
