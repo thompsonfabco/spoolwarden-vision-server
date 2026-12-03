@@ -16,11 +16,11 @@ Download the archive for your operating system from the [GitHub Releases page](h
 | **Linux (x86_64, CPU-Only)** | `spoolwarden-vision-server-0.3.1-linux-cpu.tar.gz` | ~146 MB | CPU ONNX tier only | Headless servers, containers, WSL, or PCs without a discrete GPU |
 
 > [!TIP]
-> **Which tier should you pick?**
+> **Package selection**
 > - **Choose CPU-Only** for everyday scanning on any modern CPU — it uses lightweight ONNX models (`detector_rfdetr_n.onnx` + `visual_multihead.onnx`) and RapidOCR with zero large model downloads.
 > - **Choose Full (CPU + GPU)** if you have an NVIDIA GPU and want automatic fallback to **Qwen2.5-VL-7B-Instruct** (4-bit NF4 + LoRA adapter) when a label is worn, handwritten, or falls below the `0.78` confidence threshold. Note that on the first GPU inference, the server automatically downloads and SHA-256-verifies `Qwen/Qwen2.5-VL-7B-Instruct` from Hugging Face (~15 GB disk cache).
 
-*(Optional)* Verify your download before extracting using `SHA256SUMS` and `SHA256SUMS.sig` — see [Verifying Release Checksums & Signatures](#6-troubleshooting--faq).
+Verify your download before extracting using `SHA256SUMS` and `SHA256SUMS.sig` — see [Verifying Release Checksums & Signatures](#6-troubleshooting--faq).
 
 ---
 
@@ -41,8 +41,8 @@ The Windows installer:
 
 #### Common Windows Options & Launchers
 
-- **Everyday Start:** Double-click **`start_server.bat`** (starts the server in the background and opens `http://127.0.0.1:7920/`).
-- **Everyday Stop:** Double-click **`stop_server.bat`**.
+- **Start:** Double-click **`start_server.bat`** (starts the server in the background and opens `http://127.0.0.1:7920/`).
+- **Stop:** Double-click **`stop_server.bat`**.
 - **Allow Phones/Tablets on Wi-Fi (`0.0.0.0`) & Auto-Start at Logon:**
   ```powershell
   powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Bind 0.0.0.0 -RegisterStartup -Start -OpenBrowser
