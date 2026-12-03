@@ -1,6 +1,6 @@
-# Spoolwarden Vision Server — User QuickStart Guide (`v0.3.1`)
+# Spoolwarden Vision Server installation and user guide (v0.3.1)
 
-Welcome to **Spoolwarden Vision Server**! This guide takes you from downloading a release archive to recognizing your first filament spools, submitting training corrections, and exporting your inventory.
+Install the server, recognize filament labels, correct recognition results and export spool records.
 
 ---
 
@@ -31,7 +31,7 @@ Download the archive for your operating system from the [GitHub Releases page](h
 1. Right-click the downloaded `.zip` file and click **Extract All...** to a folder such as `C:\spoolwarden-vision-server`.
 2. Open the extracted folder and **double-click `install.bat`**.
 
-What the Windows installer handles for you automatically:
+The Windows installer:
 - Checks for **Microsoft Visual C++ 2015–2022 Redistributable (x64)** and installs it via `winget` or `vc_redist.x64.exe` if missing.
 - Checks for **Python 3.10–3.14** (with `venv` and `pip`) and automatically installs **Python 3.12** via `winget`, `uv`, or Python.org if missing.
 - Creates an isolated `.venv` virtual environment and installs all CPU dependencies (plus CUDA PyTorch `cu124` wheels if an NVIDIA GPU is present and `-Tier gpu` or `-WithGpu` is passed).
@@ -78,7 +78,7 @@ What the Windows installer handles for you automatically:
      "$HOME/spoolwarden-vision-server/start_server.sh"
      ```
 
-What `install/install.sh` handles automatically:
+The Linux installer:
 - Installs any missing OS libraries (`python3-venv`, `python3-pip`, `curl`, `ca-certificates`, `libglib-2.0`, `libgomp1`, `libGL`, `libheif`) via `apt-get`, `dnf`, `yum`, `pacman`, `zypper`, or `apk`.
 - Bootstraps standalone **`uv` + Python 3.12** automatically if your distro does not ship Python 3.10–3.14.
 - Installs Python packages into `.venv`, verifies `models/cpu/` (and `models/gpu/` if applicable), registers `spoolwarden-vision-server.service` (when `systemd` is active), starts the server, and polls `http://127.0.0.1:7920/v1/health` until ready.
@@ -114,7 +114,7 @@ What `install/install.sh` handles automatically:
 5. Click **Recognize Spool(s)**.
 
 > [!TIP]
-> **Photo Tips for Highest Accuracy**
+> **Taking label photos**
 > - **Photo 1:** Take a clear, well-lit shot of the side sticker/label (brand, material, print temperatures, weight). Curved spool rim labels are unwarped automatically.
 > - **Photo 2 (optional):** Take a slightly angled shot showing both the exposed filament windings and the spool flange/hub — this helps confirm the filament color in LAB color space and distinguish sealed boxes/bags from bare spools.
 
@@ -130,7 +130,7 @@ In **2. Recognized Spool Details**, review the extracted fields:
 
 ## 4. Correct Results & Submit Training Feedback
 
-Spools from niche brands, custom colors, or worn labels can occasionally need a quick tweak — and your verified corrections can directly help improve the recognition models for everyone.
+Recognition errors can be corrected before exporting records. Corrections may also be submitted for model training.
 
 ### Editing or Revising a Prediction
 
@@ -143,7 +143,7 @@ Spools from niche brands, custom colors, or worn labels can occasionally need a 
 
 ### Submitting Corrections to the Training Queue (Opt-In)
 
-Training feedback is **strictly opt-in** (disabled by default) and privacy-safe:
+Training feedback is optional and disabled by default:
 - Every queued photo has **all EXIF, GPS, camera, and ICC metadata stripped** by decoding pixels into a clean RGB buffer and resizing to at most `1024 px` on the longest side before saving as JPEG.
 - Only the sanitized photos + the model's prediction + your corrected fields + optional revise note are stored.
 
@@ -157,13 +157,13 @@ To submit a correction:
 
 ---
 
-## 5. Build & Export Your Spool Inventory
+## 5. Export spool inventory
 
 1. After reviewing (or correcting) each spool in Panel 2, click **Add to Session List**.
 2. Your scanned spools accumulate in **3. Spool Inventory Session List** with color swatches, weights, seal state, and confidence.
 3. Export your session (or the currently displayed spool if the list is empty) at any time:
    - **Export Spoolman JSON** (`spoolman-import.json`) — structured with `vendors`, `filaments`, and `spools` (including `spool_weight`, `density`, `color_hex`, `settings_extruder_temp`, and `settings_bed_temp`).
-   - **Export CSV** (`spools.csv`) — opens cleanly in Excel, LibreOffice Calc, or Google Sheets.
+   - **Export CSV** (`spools.csv`) — can be opened in Excel, LibreOffice Calc, or Google Sheets.
    - **Export JSON** (`spools.json`) — machine-readable JSON array.
    - **Export XML** (`spools.xml`) — `<spool-inventory>` XML format.
 
