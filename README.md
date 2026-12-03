@@ -292,3 +292,7 @@ python tools/build_standalone_bundle.py --version 0.3.1 --build-release --key-fi
 ## License
 
 GNU General Public License v3.0 or later — see [LICENSE](LICENSE) and [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Project website
+
+Visit [Spoolwarden — Thompson FabCo](https://thompsonfabco.com/) for feature overviews, documentation and project architecture.
