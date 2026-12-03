@@ -3,23 +3,25 @@
 Standalone, cross-platform 3D printer filament spool recognition server for **Windows** and **Linux**, with a built-in dark-mode Web UI, dual-tier **ONNX CPU + Qwen2.5-VL GPU** inference, catalog enrichment, opt-in training feedback collection, and an HTTP REST API (`v1`).
 
 > [!TIP]
-> **New user?** Jump straight to the step-by-step **[User QuickStart Guide (`QUICKSTART.md`)](QUICKSTART.md)** or download a ready-to-run package from the **[`v0.3.1` Release](https://github.com/thompsonfabco/spoolwarden-vision-server/releases/tag/v0.3.1)**.
+> See the [installation and user guide](QUICKSTART.md) or download a [v0.3.1 release package](https://github.com/thompsonfabco/spoolwarden-vision-server/releases/tag/v0.3.1).
 
 ---
 
-## Key Highlights
+<a id="key-highlights"></a>
+
+## Features
 
 - **Built-In Web UI (`GET /`, `GET /ui`):**
-  - Drag-and-drop or snap mobile camera photos (`.jpg`, `.jpeg`, `.png`, `.webp`, `.heic`, `.heif`, up to 8 photos per request).
+  - Upload files or capture photos with a mobile camera (`.jpg`, `.jpeg`, `.png`, `.webp`, `.heic`, `.heif`, up to 8 photos per request).
   - Edit every recognized attribute inline with a synchronized **Color Hex** swatch picker and per-field confidence badges.
-  - Refine predictions in plain English via **Revise** (`POST /v1/revise`), automatically re-enriching specifications from the offline catalog.
+  - Refine predictions in plain English via **Revise** (`POST /v1/revise`), updating specifications from the offline catalog.
   - Maintain a multi-spool session list and export as **Spoolman JSON** (`spoolman-import.json`), **CSV**, **JSON**, or **XML**.
 - **Two-Tier Hybrid Recognition:**
   - **CPU Tier (always available):** RF-DETR-N ONNX object detector (`detector_rfdetr_n.onnx`) + circular spool-label unwarper + RapidOCR + MobileNetV3-Large ONNX multi-head classifier (`visual_multihead.onnx`) + learned text parser (`text_parser.npz`) + LAB-space filament color clustering (`color_lab.py`) + fuzzy catalog matcher (`46` vendors, `1,115` product lines, `3,979` colors).
   - **GPU Tier (optional CUDA):** `Qwen/Qwen2.5-VL-7B-Instruct` (4-bit NF4, SHA-256 verified pinned revision in `configs/base-model.json`) with LoRA adapter (`models/gpu/qwen25_vl_7b_filament_lora/`), automatic escalation in `auto` mode when `vendor == "Unknown"` or `confidence < 0.78`, and automatic idle VRAM unloading (`idle_unload_seconds`, default `300s`).
-- **Opt-In Correction Training Feedback Loop:**
+- **Optional training feedback:**
   - Disabled by default (`feedback_opt_in=false`). When enabled, strips all EXIF/GPS/ICC metadata, resizes images to `<= 1024 px`, and queues clean `(images, predicted, corrected, note)` pairs.
-  - Supports **uncapped local `.zip` downloads** (`GET /v1/feedback/bundle.zip`) and **automatic multi-batch `<= 25 MB` splitting** for large queues during cloud upload (`POST /v1/feedback/submit`), removing each batch cleanly as it succeeds.
+  - Supports **uncapped local `.zip` downloads** (`GET /v1/feedback/bundle.zip`) and **automatic multi-batch `<= 25 MB` splitting** for large queues during cloud upload (`POST /v1/feedback/submit`), removing each batch after successful upload.
 - **Automated Cross-Platform Installers:**
   - `install\install.ps1` / `install.bat` (Windows) and `install/install.sh` (Linux) automatically check, download, install, and verify OS libraries, Python `3.10–3.14`, Microsoft VC++ Redistributable (Windows), `uv` Python runtime fallback (Linux), CUDA PyTorch wheels, and Python dependencies — falling back to interactive prompts if manual intervention is required.
 
@@ -57,7 +59,7 @@ adkFwUZin7sdhZJ1fdr9sOn8BtFIFuiFHrm2d5O0TPU=
 
 ## Quick Installation
 
-For full screenshots-free walkthroughs, firewall/LAN setup, and troubleshooting, see **[`QUICKSTART.md`](QUICKSTART.md)**.
+For detailed installation, LAN access and troubleshooting, see the [user guide](QUICKSTART.md).
 
 ### Windows (One-Click)
 
@@ -66,7 +68,7 @@ For full screenshots-free walkthroughs, firewall/LAN setup, and troubleshooting,
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install\install.ps1 -Start -OpenBrowser
    ```
-3. Everyday launchers in the root folder: **`start_server.bat`** and **`stop_server.bat`**.
+3. Start and stop scripts in the root folder: **`start_server.bat`** and **`stop_server.bat`**.
 
 Supported `install\install.ps1` options:
 - `-Tier auto|cpu|gpu` (default: `auto`)
@@ -156,10 +158,12 @@ python -m venv .venv
 1. Open `http://127.0.0.1:7920/` in a desktop or mobile browser.
 2. Upload 1–8 spool photos (or use **Take Photo** on mobile), optionally add a hint (`"bare spool"`, `"PETG"`), and click **Recognize Spool(s)**.
 3. Correct any field manually or via natural-language **Revise** (`POST /v1/revise`).
-4. Toggle **"Opt in to correction training feedback"**, click **Queue Training Feedback**, and click **Upload Feedback to Cloud** or **Download Feedback .zip**.
+4. To share corrections or save a feedback archive, optionally enable **"Opt in to correction training feedback"**, click **Queue Training Feedback**, and choose **Upload Feedback to Cloud** or **Download Feedback .zip**.
 5. Build a session list and export **Spoolman JSON** (`spoolman-import.json`), **CSV**, **JSON**, or **XML**.
 
-### Maintainer One-Click Model Update
+<a id="maintainer-one-click-model-update"></a>
+
+### Model updates for maintainers
 
 Maintainers can ingest collected feedback archives, enforce a batch threshold (`--min-new-samples`, default `10`), retrain CPU and/or GPU models, benchmark against the Gold Test Split, and optionally stage & sign a new release:
 
